@@ -11,24 +11,31 @@ Detta repository innehåller den helt nyombyggda, moderna webbplatsen för **Har
 
 ## 📁 Struktur
 
-- `index.html` — Huvuddokument med semantisk struktur och sektioner.
-- `styles.css` — Designsystem, variabler, layout och mikro-animationer.
-- `script.js` — Mobilmeny, kopieringsfunktion för e-post och scroll-animationer.
+- `public/` — Allt som publiceras på webbplatsen.
+  - `index.html` — Huvuddokument med semantisk struktur och sektioner.
+  - `styles.css` — Designsystem, variabler, layout och mikro-animationer.
+  - `script.js` — Mobilmeny, kopieringsfunktion för e-post och scroll-animationer.
+  - `_headers` — HTTP-headers som Cloudflare skickar med.
+- `cloudflare.config.ts` — Cloudflare-konfiguration (Worker med statiska filer).
 
 ## 🚀 Förhandsgranskning & Publicering
 
 ### Lokal förhandsgranskning
-Du kan öppna `index.html` direkt i valfri webbläsare, eller köra en enkel lokal webbserver:
 
 ```bash
-# Med Python
-python3 -m http.server 8080
-
-# Eller med Node.js npx
-npx -y serve .
+npm run dev
 ```
 
 Sedan besöker du `http://localhost:8080` i din webbläsare.
 
 ### Publicering
-Filer i detta repository kan laddas upp direkt till vilken webbserver som helst (Apache, Nginx, GitHub Pages, Vercel eller Netlify).
+
+Webbplatsen ligger på Cloudflare Workers (Static Assets).
+
+```bash
+npm ci
+npx cf auth login
+npm run deploy
+```
+
+Kör `npm run deploy -- --dry-run` för att kontrollera utan att publicera.

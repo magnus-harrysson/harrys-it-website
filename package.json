@@ -1,0 +1,12 @@
+{
+  "name": "harrys-it-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8080 --directory public",
+    "deploy": "cf deploy ./public"
+  },
+  "devDependencies": {
+    "cf": "^1.4.0"
+  }
+}
